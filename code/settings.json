@@ -1,5 +1,6 @@
 {
-    "editor.fontFamily": "Hack Nerd Font Mono",
+    "editor.fontFamily": "'Hack Nerd Font Mono', 'Noto Sans Mono CJK JP', 'Noto Sans CJK JP', monospace",
+    "markdown.preview.fontFamily": "'Noto Sans CJK JP', sans-serif",
     "vim.useSystemClipboard": true,
     "remote.autoForwardPortsSource": "hybrid",
     "workbench.editor.decorations.colors": false,
