@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           bakusai thread
 @namespace      bakusai.com
-@version        1.19.0
+@version        1.19.1
 @description    爆サイのスレッド: 広告・ナビ除去、レスを同じ大きさのカードで並べる、ページングのみ残す。レス単独表示・スレッド一覧もカードに
 @preprocessor   default
 @var range      cardW "カードの幅" [22, 12, 50, 1, "em"]
@@ -126,9 +126,13 @@ url-prefix("https://bakusai.com/areamenu/") {
 
     #top_menu #schRes {
         display: inline-flex !important;
+        flex-shrink: 0;
         align-items: center;
         gap: 4px;
+        width: auto !important;
+        min-width: max-content !important;
         padding: 0 10px !important;
+        white-space: nowrap !important;
     }
 
     /* ---- スレ主の投稿 (dl#thr_top): 本文・前スレ/次スレ・閲覧数 ---- */
