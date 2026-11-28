@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           bakusai thread
 @namespace      bakusai.com
-@version        1.18.5
+@version        1.19.0
 @description    爆サイのスレッド: 広告・ナビ除去、レスを同じ大きさのカードで並べる、ページングのみ残す。レス単独表示・スレッド一覧もカードに
 @preprocessor   default
 @var range      cardW "カードの幅" [22, 12, 50, 1, "em"]
@@ -37,7 +37,6 @@ url-prefix("https://bakusai.com/areamenu/") {
     #banner_top,
     .reslist_td>.center,
     /* バナースライダー */
-    #top_menu,
     #recommend,
     .thrWholeRight,
     /* 右サイド広告 */
@@ -46,7 +45,7 @@ url-prefix("https://bakusai.com/areamenu/") {
     td.resform,
     /* 投稿フォーム */
     .urlCopyContainer,
-    .bbs_mainmenu,
+    .bbs_mainmenu:not(#top_menu>*),
     #banner_bottom_rectangle,
     #relatedBoard,
     #footer,
@@ -65,9 +64,71 @@ url-prefix("https://bakusai.com/areamenu/") {
 
     /* ---- 左ナビなど: 本文を含まない兄弟要素をすべて隠す ---- */
     body> :not(:has(#res_list, .thr_top, #thr_top, .paging, .paging_nex_res_and_button, #res_anchor_popup, #global_menu)):not(#global_menu, #res_anchor_popup, .tipso_bubble, script, style),
-    body :has(#res_list)> :not(:has(#res_list, .thr_top, #thr_top, .paging, .paging_nex_res_and_button, #res_anchor_popup)):not(#res_list, .thr_top, #thr_top, .paging, .paging_nex_res_and_button, #res_anchor_popup, .tipso_bubble, script, style),
-    body :has(#global_menu)> :not(:has(#global_menu, #res_list, .thr_top, #thr_top, .paging, .paging_nex_res_and_button, #res_anchor_popup)):not(#global_menu, #res_list, .thr_top, #thr_top, .paging, .paging_nex_res_and_button, #res_anchor_popup, .tipso_bubble, script, style) {
+    body :has(#res_list)> :not(:has(#res_list, .thr_top, #thr_top, #top_menu, .paging, .paging_nex_res_and_button, #res_anchor_popup)):not(#res_list, .thr_top, #thr_top, #top_menu, .paging, .paging_nex_res_and_button, #res_anchor_popup, .tipso_bubble, script, style),
+    body :has(#global_menu)> :not(:has(#global_menu, #res_list, .thr_top, #thr_top, #top_menu, .paging, .paging_nex_res_and_button, #res_anchor_popup)):not(#global_menu, #res_list, .thr_top, #thr_top, #top_menu, .paging, .paging_nex_res_and_button, #res_anchor_popup, .tipso_bubble, script, style) {
         display: none !important;
+    }
+
+    /* ---- 上の帯 (#top_menu): 掲示板 (スレ一覧) へのリンクとスレッド内検索だけ ---- */
+    /* #top_menu > .bbs_mainmenu.sch_flex > (.bbs_menu > a…) + (.schfom_thr_res_remainingPosts_wapper > form#schform_thr_res) */
+    #top_menu>.bbs_mainmenu {
+        display: flex !important;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    #top_menu .bbs_menu {
+        float: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #top_menu .bbs_menu>a:not([href*="/thr_tl/"]),
+    #top_menu .clear,
+    #top_menu select[name="sch_range"],
+    #top_menu button.tooltip,
+    #top_menu #schThr {
+        display: none !important;
+    }
+
+    #top_menu .bbs_menu>a {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        font-size: 13px !important;
+    }
+
+    #top_menu .bbs_menu>a::before {
+        content: "← ";
+    }
+
+    #top_menu :is(.schfom_thr_res_remainingPosts_wapper, form, .schbtn_wrap, .sch_input_wrap) {
+        display: flex !important;
+        align-items: center;
+        float: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    #top_menu #idWord {
+        width: 16em !important;
+        padding: 0 8px !important;
+    }
+
+    #top_menu #schRes {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 4px;
+        padding: 0 10px !important;
     }
 
     /* ---- スレ主の投稿 (dl#thr_top): 本文・前スレ/次スレ・閲覧数 ---- */
@@ -804,8 +865,12 @@ url-prefix("https://bakusai.com/areamenu/") {
         background: var(--accent) !important;
         color: #fff !important;
     }
+}
 
-    /* ---- 上の検索欄 (#top_menu) ---- */
+/* ==== 上の検索欄 #top_menu (スレッド一覧・スレッド) ==== */
+@-moz-document url-prefix("https://bakusai.com/thr_tl/"),
+url-prefix("https://bakusai.com/thr_res/") {
+
     #top_menu {
         margin: 8px !important;
         padding: 0 !important;
